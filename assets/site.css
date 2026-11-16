@@ -547,7 +547,15 @@ a.work:hover{border-color:var(--amber);transform:translateY(-3px);box-shadow:0 2
 .gallery-band figcaption{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:.92rem;font-weight:600;color:var(--on-ember);}
 .gallery-band figcaption::before{content:"";width:10px;height:10px;flex:none;background:var(--red);clip-path:polygon(0 0,58% 0,100% 50%,58% 100%,0 100%,42% 50%);}
 /* the header photo stays still: motion next to text pulls the eye off the words */
-@media (max-width:760px){.gallery-band figure:nth-child(n){margin-top:0;}}
+@media (max-width:760px){
+  .gallery-band .gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;row-gap:28px;}
+  .gallery-band figure:nth-child(n){margin-top:0;}
+  .gallery-band figure:first-child{grid-column:1/-1;}
+  .gallery-band figure:first-child img{aspect-ratio:3/2;}
+  .gallery-band figure:nth-child(2) img,.gallery-band figure:nth-child(3) img{aspect-ratio:4/5;}
+  .gallery-band figcaption{font-size:.88rem;align-items:flex-start;}
+  .gallery-band figcaption::before{margin-top:.3em;}
+}
 @media (prefers-reduced-motion:reduce){.gallery-band img{animation:none;}}
 
 .magnet-go{width:100%;margin-top:16px;padding:16px 24px;font-size:1.02rem;}
