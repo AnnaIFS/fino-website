@@ -24,6 +24,11 @@ if (UMAMI_ID && location.hostname === 'fino.website') {
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
   });
+  /* a link inside the open drawer closes it, so a jump to a section on the same page is visible */
+  if (burger && drawer) drawer.addEventListener('click', function (e) {
+    if (!e.target.closest('a')) return;
+    drawer.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+  });
 
   var items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) items.forEach(function (n) { n.classList.add('in'); });
